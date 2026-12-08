@@ -374,24 +374,12 @@
       </div>
 
       <div class="field">
-        <label for="urgency">How Urgent Is Your Request?</label>
+        <label for="urgency">Urgency *</label>
 
-        <select id="urgency" name="urgency">
+        <select id="urgency" name="urgency" required>
           <option value="Medium">Medium - Normal Request</option>
           <option value="Low">Low - Not Urgent</option>
           <option value="High">High - Urgent Assistance</option>
-        </select>
-      </div>
-
-      <div class="field">
-        <label for="preferred_time">Preferred Contact Time</label>
-
-        <select id="preferred_time" name="preferred_time">
-          <option value="">Select preferred time</option>
-          <option>Morning</option>
-          <option>Afternoon</option>
-          <option>Evening</option>
-          <option>Anytime</option>
         </select>
       </div>
 
@@ -481,8 +469,6 @@
       const originalButtonText = submitButton.textContent;
       const lead = Object.fromEntries(new FormData(form).entries());
 
-      lead.lead_source = "Website";
-      lead.submitted_at = new Date().toISOString();
 
       submitButton.disabled = true;
       submitButton.textContent = "Sending...";
