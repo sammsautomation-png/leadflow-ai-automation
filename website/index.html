@@ -471,29 +471,54 @@
 
     });
 
-    // FORM SUBMISSION - DEMO MODE
-    form.addEventListener("submit", function(event) {
-
+    // SEND LEADS THROUGH A NETLIFY FUNCTION TO MAKE.COM
+    form.addEventListener("submit", async function(event) {
       event.preventDefault();
 
       if (!form.reportValidity()) return;
 
-      const lead = Object.fromEntries(
-        new FormData(form).entries()
-      );
+      const submitButton = form.querySelector('button[type="submit"]');
+      const originalButtonText = submitButton.textContent;
+      const lead = Object.fromEntries(new FormData(form).entries());
 
       lead.lead_source = "Website";
+      lead.submitted_at = new Date().toISOString();
 
-      console.log("LeadFlow HVAC & Plumbing Lead:", lead);
-
+      submitButton.disabled = true;
+      submitButton.textContent = "Sending...";
       message.style.display = "block";
-      message.style.background = "#fff4d6";
-      message.style.color = "#684900";
+      message.style.background = "#e8f2ff";
+      message.style.color = "#174e7e";
+      message.textContent = "Sending your service request securely...";
 
-      message.textContent =
-        "Form validated successfully! This is demo mode. " +
-        "Your request has NOT yet been sent to the CRM.";
+      try {
+        const response = await fetch("/.netlify/functions/submit-lead", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(lead)
+        });
 
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+          throw new Error(result.message || "Unable to send your request.");
+        }
+
+        message.style.background = "#e8f7ed";
+        message.style.color = "#176b35";
+        message.textContent = "Thank you! Your service request has been sent successfully. Our team will follow up with you.";
+        form.reset();
+        serviceDetail.innerHTML = '<option value="">Select a service category first</option>';
+        serviceDetail.disabled = true;
+      } catch (error) {
+        console.error("Lead submission error:", error);
+        message.style.background = "#fff0f0";
+        message.style.color = "#a12626";
+        message.textContent = "Sorry, we couldn't send your request right now. Please try again in a moment or contact our team directly.";
+      } finally {
+        submitButton.disabled = false;
+        submitButton.textContent = originalButtonText;
+      }
     });
 
   </script>
