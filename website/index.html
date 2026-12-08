@@ -1,69 +1,502 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="LeadFlow AI helps HVAC and plumbing businesses capture, organize, and follow up with customer inquiries.">
-  <meta name="theme-color" content="#101827">
-  <title>LeadFlow AI | Turn more inquiries into customers</title>
-  <link rel="stylesheet" href="/style.css">
-  <script src="/script.js" defer></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CoolBreeze | HVAC & Plumbing Services</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f7fb;
+      color: #17243a;
+      line-height: 1.6;
+    }
+
+    header {
+      background: #102c4e;
+      color: white;
+      padding: 22px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header h2 {
+      font-size: 23px;
+    }
+
+    header a {
+      color: white;
+      text-decoration: none;
+      background: #1673d1;
+      padding: 10px 18px;
+      border-radius: 6px;
+    }
+
+    .hero {
+      background: linear-gradient(120deg, #102c4e, #17649a);
+      color: white;
+      padding: 75px 8%;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: 40px;
+      margin-bottom: 15px;
+    }
+
+    .hero p {
+      max-width: 650px;
+      margin: auto;
+      color: #dce8f5;
+      font-size: 17px;
+    }
+
+    .hero button {
+      margin-top: 25px;
+      padding: 14px 25px;
+      background: #ff9f1c;
+      color: #17243a;
+      border: none;
+      border-radius: 6px;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .container {
+      max-width: 850px;
+      margin: 40px auto;
+      padding: 30px;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 5px 25px rgba(0,0,0,0.06);
+    }
+
+    h2 {
+      margin-bottom: 15px;
+    }
+
+    .section-heading {
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    .services {
+      padding: 45px 8%;
+      text-align: center;
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      margin-top: 25px;
+    }
+
+    .service {
+      background: white;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+      text-align: left;
+    }
+
+    .service h3 {
+      margin: 10px 0;
+      color: #174e7e;
+    }
+
+    .service ul {
+      padding-left: 20px;
+      margin-top: 12px;
+      color: #526174;
+    }
+
+    .service-icon {
+      font-size: 35px;
+    }
+
+    .field {
+      margin-bottom: 17px;
+    }
+
+    label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 6px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ccd5e0;
+      border-radius: 6px;
+      font-size: 15px;
+    }
+
+    textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    button.submit-btn {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 6px;
+      background: #1673d1;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button.submit-btn:hover {
+      background: #105ca9;
+    }
+
+    #message {
+      margin-top: 15px;
+      padding: 12px;
+      border-radius: 6px;
+      display: none;
+    }
+
+    .why-us {
+      background: #e7f0f9;
+      padding: 40px 8%;
+      text-align: center;
+    }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 25px;
+    }
+
+    .why-item {
+      padding: 20px;
+      background: white;
+      border-radius: 8px;
+    }
+
+    footer {
+      background: #102c4e;
+      color: white;
+      text-align: center;
+      padding: 25px;
+      margin-top: 40px;
+    }
+
+    @media (max-width: 600px) {
+      .hero h1 {
+        font-size: 29px;
+      }
+
+      .service-grid,
+      .why-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .container {
+        margin: 20px 12px;
+        padding: 22px;
+      }
+
+      header {
+        padding: 18px 5%;
+      }
+
+      header h2 {
+        font-size: 18px;
+      }
+    }
+  </style>
 </head>
+
 <body>
-  <header class="site-header">
-    <a class="brand" href="/" aria-label="LeadFlow AI home"><span class="brand-mark">LF</span><span>LeadFlow <b>AI</b></span></a>
-    <nav aria-label="Main navigation">
-      <a href="#how-it-works">How it works</a>
-      <a href="#benefits">Benefits</a>
-      <a class="nav-cta" href="#contact">Get started</a>
-    </nav>
+
+  <!-- HEADER -->
+  <header>
+    <h2>❄️ CoolBreeze Services</h2>
+    <a href="#contact">Get a Free Quote</a>
   </header>
-  <main>
-    <section class="hero">
-      <div class="hero-copy">
-        <p class="eyebrow">LEAD MANAGEMENT FOR HOME SERVICES</p>
-        <h1>Turn more service inquiries into <span>booked opportunities.</span></h1>
-        <p class="hero-text">A smarter way for HVAC and plumbing teams to capture customer details, organize incoming leads, and follow up consistently.</p>
-        <div class="hero-actions"><a class="button button-primary" href="#contact">Request a conversation</a><a class="text-link" href="#how-it-works">See how it works <span aria-hidden="true">→</span></a></div>
-        <p class="microcopy">Built for HVAC contractors, plumbers, and home-service teams.</p>
+
+  <!-- HERO -->
+  <section class="hero">
+    <h1>Expert HVAC & Plumbing Services</h1>
+
+    <p>
+      Keep your home comfortable and your plumbing running smoothly.
+      Our home service team is ready to help with air conditioning,
+      heating, plumbing repairs, and maintenance.
+    </p>
+
+    <button onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
+      Request Service Now
+    </button>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="services">
+    <div class="section-heading">
+      <h2>Our Home Services</h2>
+      <p>Professional solutions for your home's essential systems.</p>
+    </div>
+
+    <div class="service-grid">
+
+      <div class="service">
+        <div class="service-icon">❄️</div>
+        <h3>HVAC Services</h3>
+        <p>Stay comfortable with reliable heating and cooling solutions.</p>
+
+        <ul>
+          <li>Air Conditioning Repair</li>
+          <li>AC Installation</li>
+          <li>HVAC Maintenance</li>
+          <li>Heating System Repair</li>
+          <li>AC Troubleshooting</li>
+        </ul>
       </div>
-      <div class="hero-panel" aria-label="Lead management workflow illustration">
-        <div class="panel-top"><span class="status-dot"></span> LEAD WORKFLOW <span class="live-label">OVERVIEW</span></div>
-        <div class="flow-step"><span class="step-icon">01</span><div><b>Capture the inquiry</b><small>Website forms and incoming requests</small></div><span class="check">✓</span></div>
-        <div class="flow-line"></div>
-        <div class="flow-step"><span class="step-icon">02</span><div><b>Organize lead details</b><small>Customer, contact, and service needs</small></div><span class="check">✓</span></div>
-        <div class="flow-line"></div>
-        <div class="flow-step"><span class="step-icon">03</span><div><b>Follow up consistently</b><small>Connect your preferred automation tools</small></div><span class="step-arrow">↗</span></div>
-        <div class="panel-footer">A clearer path from inquiry to follow-up.</div>
+
+      <div class="service">
+        <div class="service-icon">🔧</div>
+        <h3>Plumbing Services</h3>
+        <p>Keep your water systems working properly with expert plumbing.</p>
+
+        <ul>
+          <li>Water Leak Repair</li>
+          <li>Drain Cleaning</li>
+          <li>Pipe Repair</li>
+          <li>Water Heater Services</li>
+          <li>Faucet and Toilet Repair</li>
+        </ul>
       </div>
-    </section>
-    <section class="section" id="benefits">
-      <p class="eyebrow">WHY LEADFLOW AI</p><h2>Keep every opportunity moving.</h2>
-      <div class="feature-grid">
-        <article class="feature"><span class="feature-icon">↗</span><h3>Capture leads</h3><p>Collect the customer and service details your team needs to respond.</p></article>
-        <article class="feature"><span class="feature-icon">▤</span><h3>Stay organized</h3><p>Centralize lead information and connect it with your existing workflow.</p></article>
-        <article class="feature"><span class="feature-icon">⟳</span><h3>Automate follow-up</h3><p>Build repeatable follow-up processes with tools such as Make.com.</p></article>
+
+    </div>
+  </section>
+
+  <!-- WHY CHOOSE US -->
+  <section class="why-us">
+    <h2>Why Choose CoolBreeze?</h2>
+
+    <div class="why-grid">
+
+      <div class="why-item">
+        <h3>Professional Service</h3>
+        <p>Solutions for your HVAC and plumbing needs.</p>
       </div>
-    </section>
-    <section class="section process" id="how-it-works">
-      <p class="eyebrow">A SIMPLE WORKFLOW</p><h2>From first contact to next action.</h2>
-      <ol class="process-list"><li><b>Receive</b><span>A customer sends a service inquiry.</span></li><li><b>Record</b><span>Lead details are sent to your chosen CRM.</span></li><li><b>Respond</b><span>Your team follows up using a consistent process.</span></li></ol>
-    </section>
-    <section class="contact-section" id="contact">
-      <div><p class="eyebrow">LET'S TALK</p><h2>Ready to improve your lead workflow?</h2><p>Send a message and tell us what your business needs. This demo form is configured for Netlify Forms.</p></div>
-      <form name="lead-inquiry" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/thank-you.html">
-        <input type="hidden" name="form-name" value="lead-inquiry">
-        <p class="hidden"><label>Leave this field empty: <input name="bot-field"></label></p>
-        <label for="customer">Your name</label><input id="customer" name="customer" autocomplete="name" required>
-        <label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="email" required>
-        <label for="phone">Phone number <span>(optional)</span></label><input id="phone" name="phone" type="tel" autocomplete="tel">
-        <label for="service">Service interest</label><select id="service" name="service" required><option value="">Choose a service</option><option>HVAC</option><option>Plumbing</option><option>Other home services</option></select>
-        <label for="message">How can we help?</label><textarea id="message" name="message" rows="4" required></textarea>
-        <button class="button button-primary" type="submit">Send inquiry</button>
-        <p class="form-note">Form submissions are collected in your Netlify site dashboard after deployment and form detection.</p>
-      </form>
-    </section>
-  </main>
-  <footer><a class="brand" href="/"><span class="brand-mark">LF</span><span>LeadFlow <b>AI</b></span></a><span>Lead capture and workflow automation for home services.</span><span>© <span id="year"></span> LeadFlow AI</span></footer>
+
+      <div class="why-item">
+        <h3>Quick Response</h3>
+        <p>Tell us about your issue and our team will follow up.</p>
+      </div>
+
+      <div class="why-item">
+        <h3>Home Comfort</h3>
+        <p>Helping maintain comfortable and functional homes.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CONTACT / LEAD FORM -->
+  <section class="container" id="contact">
+
+    <h2>Request a Home Service</h2>
+
+    <p style="margin-bottom:22px;color:#64748b;">
+      Complete the form below. Our team will contact you
+      about your HVAC or plumbing service request.
+    </p>
+
+    <form id="leadForm">
+
+      <div class="field">
+        <label for="first_name">First Name *</label>
+        <input id="first_name" name="first_name"
+          placeholder="Enter first name" required>
+      </div>
+
+      <div class="field">
+        <label for="last_name">Last Name *</label>
+        <input id="last_name" name="last_name"
+          placeholder="Enter last name" required>
+      </div>
+
+      <div class="field">
+        <label for="email">Email Address *</label>
+        <input id="email" name="email"
+          type="email" placeholder="you@example.com" required>
+      </div>
+
+      <div class="field">
+        <label for="phone">Phone Number *</label>
+        <input id="phone" name="phone"
+          type="tel" placeholder="Enter phone number" required>
+      </div>
+
+      <div class="field">
+        <label for="service_type">Service Category *</label>
+
+        <select id="service_type" name="service_type" required>
+          <option value="">Select service category</option>
+          <option value="HVAC">HVAC Services</option>
+          <option value="Plumbing">Plumbing Services</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="service_detail">Specific Service *</label>
+
+        <select id="service_detail" name="service_detail" required disabled>
+          <option value="">Select a service category first</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="problem_description">Describe Your Problem *</label>
+
+        <textarea id="problem_description"
+          name="problem_description"
+          placeholder="Describe your HVAC or plumbing issue..."
+          required></textarea>
+      </div>
+
+      <div class="field">
+        <label for="urgency">How Urgent Is Your Request?</label>
+
+        <select id="urgency" name="urgency">
+          <option value="Medium">Medium - Normal Request</option>
+          <option value="Low">Low - Not Urgent</option>
+          <option value="High">High - Urgent Assistance</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="preferred_time">Preferred Contact Time</label>
+
+        <select id="preferred_time" name="preferred_time">
+          <option value="">Select preferred time</option>
+          <option>Morning</option>
+          <option>Afternoon</option>
+          <option>Evening</option>
+          <option>Anytime</option>
+        </select>
+      </div>
+
+      <button type="submit" class="submit-btn">
+        Submit Service Request
+      </button>
+
+      <div id="message" role="status" aria-live="polite"></div>
+
+    </form>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <h3>CoolBreeze HVAC & Plumbing Services</h3>
+    <p>Professional Home Comfort Solutions</p>
+    <p>© 2026 CoolBreeze Home Services</p>
+    <p>Demo Website — LeadFlow AI Portfolio Project</p>
+  </footer>
+
+  <!-- JAVASCRIPT -->
+  <script>
+
+    const form = document.getElementById("leadForm");
+    const message = document.getElementById("message");
+
+    const serviceType = document.getElementById("service_type");
+    const serviceDetail = document.getElementById("service_detail");
+
+    // SERVICE OPTIONS
+    const serviceOptions = {
+      HVAC: [
+        "AC Repair",
+        "AC Installation",
+        "HVAC Maintenance",
+        "Heating System Repair",
+        "AC Troubleshooting"
+      ],
+
+      Plumbing: [
+        "Water Leak Repair",
+        "Drain Cleaning",
+        "Pipe Repair",
+        "Water Heater Services",
+        "Faucet and Toilet Repair"
+      ]
+    };
+
+    // DYNAMIC SERVICE SELECTION
+    serviceType.addEventListener("change", function() {
+
+      const selected = this.value;
+
+      serviceDetail.innerHTML =
+        '<option value="">Select specific service</option>';
+
+      if (serviceOptions[selected]) {
+
+        serviceOptions[selected].forEach(function(service) {
+
+          const option = document.createElement("option");
+
+          option.value = service;
+          option.textContent = service;
+
+          serviceDetail.appendChild(option);
+
+        });
+
+        serviceDetail.disabled = false;
+
+      } else {
+
+        serviceDetail.disabled = true;
+
+      }
+
+    });
+
+    // FORM SUBMISSION - DEMO MODE
+    form.addEventListener("submit", function(event) {
+
+      event.preventDefault();
+
+      if (!form.reportValidity()) return;
+
+      const lead = Object.fromEntries(
+        new FormData(form).entries()
+      );
+
+      lead.lead_source = "Website";
+
+      console.log("LeadFlow HVAC & Plumbing Lead:", lead);
+
+      message.style.display = "block";
+      message.style.background = "#fff4d6";
+      message.style.color = "#684900";
+
+      message.textContent =
+        "Form validated successfully! This is demo mode. " +
+        "Your request has NOT yet been sent to the CRM.";
+
+    });
+
+  </script>
+
 </body>
 </html>
