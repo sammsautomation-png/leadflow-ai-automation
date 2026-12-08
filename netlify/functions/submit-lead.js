@@ -17,9 +17,9 @@ exports.handler = async function (event) {
     };
   }
 
-  let lead;
+  let submittedLead;
   try {
-    lead = JSON.parse(event.body || "{}");
+    submittedLead = JSON.parse(event.body || "{}");
   } catch (_error) {
     return {
       statusCode: 400,
@@ -28,11 +28,23 @@ exports.handler = async function (event) {
     };
   }
 
-  const required = [
-    "first_name", "last_name", "email", "phone",
-    "service_type", "service_detail", "problem_description"
+  // Forward only the eight fields requested for the lead sheet.
+  const allowedFields = [
+    "first_name",
+    "last_name",
+    "email",
+    "phone",
+    "service_type",
+    "service_detail",
+    "problem_description",
+    "urgency"
   ];
-  const missing = required.filter((field) =>
+  const lead = {};
+  for (const field of allowedFields) {
+    lead[field] = submittedLead[field];
+  }
+
+  const missing = allowedFields.filter((field) =>
     typeof lead[field] !== "string" || !lead[field].trim()
   );
 
@@ -40,7 +52,7 @@ exports.handler = async function (event) {
     return {
       statusCode: 400,
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ success: false, message: "Please complete all required fields." })
+      body: JSON.stringify({ success: false, message: "Please complete all eight required fields." })
     };
   }
 
